@@ -27,6 +27,7 @@ class PostBase(BaseModel):
     content: str
     published: bool = True
 
+
 class PostCreate(PostBase):
     pass
 
@@ -39,6 +40,9 @@ class Post(PostBase):
     # Pydantic V2 syntax for ORM mode
     model_config = ConfigDict(from_attributes=True)
 
+class PostOut( PostBase):
+    Post:Post
+    votes:int
 # --- AUTH SCHEMAS ---
 
 class Token(BaseModel):
